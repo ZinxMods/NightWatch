@@ -1,92 +1,57 @@
 # NIGHTWATCH
 
-**A free, open-source Windows system inspector.**
+**A clean, read-only system inspector for Windows 10 and 11.**
 
-NIGHTWATCH is a privacy-focused desktop application designed to help you understand what's happening inside your PC through a clean, modern dark interface.
+NIGHTWATCH gives you a quick view of your PC: CPU load, memory use, disk space, running processes, and common startup entries. Export a local JSON or TXT snapshot when you need to troubleshoot or share system information.
+
+![NIGHTWATCH](https://placehold.co/1200x650/0b1020/75e0d1?text=NIGHTWATCH+%E2%80%94+System+Inspector)
 
 ## Features
 
-- **CPU Monitoring** - View CPU usage and core information.
-- **Memory Monitoring** - Check RAM usage and availability.
-- **Disk Monitoring** - View disk space, used storage and available space.
-- **Process Inspector** - Browse running processes, memory usage, PIDs and users.
-- **Startup Inventory** - View common Windows startup applications and entries.
-- **Report Exporting** - Generate detailed JSON and TXT system reports.
-- **Privacy Focused** - No telemetry, analytics or data uploads.
-- **Read Only** - Does not terminate processes, modify registry settings or change system configuration.
-
-## Screenshots
-
-Add screenshots of NIGHTWATCH here.
+- **Overview dashboard:** CPU, RAM, disk and device profile.
+- **Process viewer:** process ID, name, user, status and memory use.
+- **Startup inventory:** common Windows Run registry entries and Startup folders.
+- **Report export:** JSON and plain-text reports.
+- **Privacy-first:** no analytics, telemetry, network requests, or uploads.
+- **Read-only:** never kills processes, disables startup entries, edits registry values, or changes system settings.
 
 ## Requirements
 
-- Windows 10 or Windows 11
-- Python 3.10 or newer
-- Internet connection for initial dependency installation
+- Windows 10/11 recommended (overview and process list also work on macOS/Linux).
+- Python 3.10 or newer.
+- `psutil` (installed from `requirements.txt`).
 
-## Installation
+## Run from source
 
-1. Download or clone this repository.
-2. Extract the project files.
-3. Open Command Prompt inside the project folder.
-4. Install the required dependency:
-
-```bash
+```powershell
+git clone https://github.com/YOUR-USERNAME/nightwatch.git
+cd nightwatch
 py -m pip install -r requirements.txt
-```
-
-5. Launch NIGHTWATCH:
-
-```bash
 py app.py
 ```
 
-## Exporting Reports
+If `py` is unavailable, use `python` instead.
 
-NIGHTWATCH supports two report formats:
+## Exporting a report
 
-- JSON
-- TXT
+Click **Export report** and choose JSON or TXT. The report can contain your computer name, process names, usernames, installed software process names, and startup commands. Review it before sharing publicly.
 
-Click the Export Report button inside the application to generate a report.
+## Safety notes
 
-Review reports before sharing them because they may contain computer names, usernames, process names and startup commands.
+NIGHTWATCH is a system-inspection utility, not an antivirus. It does not determine whether a process is malicious and does not guarantee that a computer is safe. Process names and startup entries can be legitimate or suspicious depending on context. Do not remove items solely because they look unfamiliar.
 
-## Privacy and Security
+The application is read-only by design. It does not request administrator privileges. Some system processes or startup entries may be hidden by Windows permissions.
 
-NIGHTWATCH is designed to operate locally on your computer.
+## Tests
 
-- No telemetry.
-- No tracking.
-- No automatic uploads.
-- No unnecessary background services.
-- No administrator privileges required.
-
-NIGHTWATCH is a system inspection utility, not an antivirus. It does not guarantee that processes or files are safe.
-
-## Running Tests
-
-Run the automated tests with:
-
-```bash
+```powershell
 py -m unittest discover -s tests -v
 ```
 
 ## Contributing
 
-Contributions, suggestions, bug reports and improvements are welcome.
-
-Feel free to fork this repository, make improvements and submit pull requests.
+Issues and pull requests are welcome. Keep the app read-only, local-first, and transparent about what data is collected.
 
 ## License
 
-NIGHTWATCH is released under the MIT License.
-
-See the LICENSE file for more information.
-
----
-
-**NIGHTWATCH**
-
-*Know what's happening inside your PC.*
+MIT — see [LICENSE](LICENSE).
